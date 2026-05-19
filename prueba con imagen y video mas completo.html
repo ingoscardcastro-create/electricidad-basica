@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENA: Guía Interactiva de Electricidad</title>
+    <!-- Tailwind CSS para diseño rápido y profesional -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons para iconografía accesible -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        
+        :root {
+            --sena-orange: #ff6b00;
+            --sena-green: #39a900;
+            --sena-dark: #2f2f2f;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: var(--sena-dark);
+        }
+
+        .sena-gradient {
+            background: linear-gradient(135deg, #39a900 0%, #2d8500 100%);
+        }
+
+        .step-inactive { display: none; }
+        
+        .card-challenge {
+            border-left: 6px solid var(--sena-orange);
+        }
+
+        /* Estilos para accesibilidad: foco claro */
+        *:focus {
+            outline: 3px solid var(--sena-orange);
+            outline-offset: 2px;
+        }
+
+        .progress-bar-fill {
+            transition: width 0.5s ease-in-out;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 0.75rem;
+            background: #000;
+        }
+
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Efecto de zoom para imágenes de consulta */
+        .zoom-img {
+            transition: transform 0.3s ease;
+            cursor: zoom-in;
+        }
+        .zoom-img:hover {
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header / Barra de Progreso -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 sena-gradient rounded-full flex items-center justify-center text-white font-bold">S</div>
+                <h1 class="text-lg font-bold text-gray-800">Guía de Electricidad SENA</h1>
+            </div>
+            <div class="text-right">
+                <p class="text-xs font-semibold text-gray-500 uppercase">Puntos: <span id="score">0</span></p>
+                <div class="w-32 bg-gray-200 rounded-full h-2 mt-1">
+                    <div id="globalProgress" class="bg-green-600 h-2 rounded-full progress-bar-fill" style="width: 25%"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-4xl mx-auto w-full p-4 md:p-8">
+
+        <!-- MICRO 1: EL RETO -->
+        <section id="micro1" class="step-active animate-fade-in">
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                <div class="p-1 sena-gradient"></div>
+                <div class="p-8">
+                    <div class="flex items-center space-x-2 text-orange-600 mb-4">
+                        <i data-lucide="zap" class="w-6 h-6"></i>
+                        <span class="font-bold tracking-widest uppercase text-sm">Micro 1: El Reto</span>
+                    </div>
+                    
+                    <h2 class="text-3xl font-bold mb-6 text-gray-900 italic underline decoration-green-500">¿Sabías que un error de 1mm puede ser fatal?</h2>
+                    
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        En Colombia, el 30% de los incendios estructurales son causados por instalaciones eléctricas defectuosas o el desconocimiento de la normativa <strong>RETIE</strong>. 
+                        Como futuro técnico, tu primera misión es salvar vidas a través de la interpretación correcta de planos.
+                    </p>
+
+                    <div class="card-challenge bg-orange-50 p-6 rounded-r-xl mb-8">
+                        <h3 class="font-bold text-orange-800 mb-2 flex items-center">
+                            <i data-lucide="alert-triangle" class="mr-2"></i> Desafío del Día
+                        </h3>
+                        <p class="text-orange-900 italic">
+                            "Has sido llamado a una urgencia: Una vivienda nueva tiene energía pero los tomacorrientes del baño no funcionan. ¿Eres capaz de identificar el símbolo correcto para encontrar la falla?"
+                        </p>
+                    </div>
+
+                    <button onclick="navigateTo('micro2')" class="w-full md:w-auto px-8 py-4 bg-green-600 text-white font-bold rounded-lg hover:bg-green-700 transition-all transform hover:scale-105 flex items-center justify-center">
+                        Aceptar el Reto <i data-lucide="chevron-right" class="ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MICRO 2: EL CONTENIDO Y EVALUACIÓN FORMATIVA (Gagné: Segmentación, Progreso y Diagnóstico) -->
+        <section id="micro2" class="step-inactive animate-fade-in">
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden p-8">
+                <div class="flex items-center justify-between border-b pb-4 mb-6">
+                    <div class="flex items-center space-x-2 text-green-600">
+                        <i data-lucide="book-open" class="w-6 h-6"></i>
+                        <span class="font-bold tracking-widest uppercase text-sm">Micro 2: Contenido Técnico</span>
+                    </div>
+                    <!-- Sub-pasos dentro de Micro 2 para evitar sobrecarga cognitiva -->
+                    <div class="flex items-center space-x-1" id="micro2SubStepsIndicator" role="tablist">
+                        <span id="tab-step1" class="w-8 h-8 rounded-full bg-green-600 text-white flex items-center justify-center text-xs font-bold" aria-label="Paso 1: Teoría">1</span>
+                        <span class="w-6 h-0.5 bg-gray-200"></span>
+                        <span id="tab-step2" class="w-8 h-8 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center text-xs font-bold" aria-label="Paso 2: Evaluación Formativa">2</span>
+                        <span class="w-6 h-0.5 bg-gray-200"></span>
+                        <span id="tab-step3" class="w-8 h-8 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center text-xs font-bold" aria-label="Paso 3: Diagnóstico">3</span>
+                    </div>
+                </div>
+
+                <!-- SUB-PASO 1: Teoría Segmentada (Multimedia) -->
+                <div id="m2-step1" class="space-y-6">
+                    <h2 class="text-2xl font-bold">Aprendizaje Visual: Circuitos Residenciales</h2>
+                    <p class="text-gray-600">Analiza el funcionamiento de los circuitos ramales residenciales a través de este recurso audiovisual estructurado según el Código Eléctrico Colombiano (NTC 2050).</p>
+
+                    <!-- Espacio de Video Integrado -->
+                    <div class="bg-gray-900 rounded-xl overflow-hidden shadow-lg border-4 border-gray-100">
+                        <div class="video-container">
+                            <video controls poster="https://images.unsplash.com/photo-1558444479-c8a51e90ef21?auto=format&fit=crop&q=80&w=1000">
+                                <source src="Video/Circuitos_Residenciales.mp4" type="video/mp4">
+                                Tu navegador no soporta el elemento de video.
+                            </video>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg">
+                        <h4 class="font-bold text-blue-800 flex items-center mb-1">
+                            <i data-lucide="info" class="w-4 h-4 mr-2"></i> Puntos Clave a Considerar:
+                        </h4>
+                        <p class="text-sm text-blue-900 leading-relaxed">
+                            Los circuitos de distribución transportan la energía a tomacorrientes y luminarias. En áreas húmedas como baños y cocinas, la normativa exige protección diferencial mediante interruptores GFCI para evitar riesgos de choque eléctrico.
+                        </p>
+                    </div>
+
+                    <div class="flex justify-between pt-4">
+                        <button onclick="navigateTo('micro1')" class="text-gray-500 font-bold hover:text-gray-700">Atrás</button>
+                        <button onclick="switchMicro2Step(2)" class="px-6 py-3 bg-green-600 text-white font-bold rounded-lg hover:bg-green-700 flex items-center">
+                            Iniciar Evaluación Formativa <i data-lucide="arrow-right" class="ml-2 w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SUB-PASO 2: Evaluación Formativa Automatizada con Retroalimentación de Estado -->
+                <div id="m2-step2" class="space-y-6 hidden">
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Comprobación de Conocimientos</h3>
+                        <p class="text-sm text-gray-500">Responde las siguientes preguntas formativas antes de avanzar a la práctica real.</p>
+                    </div>
+
+                    <!-- Indicador de Estado / Progreso del Quiz -->
+                    <div class="bg-gray-100 rounded-lg p-3 flex justify-between items-center text-xs text-gray-600" role="status" aria-live="polite">
+                        <span id="quizStatusText" class="font-semibold">Evaluación lista para iniciar</span>
+                        <span id="quizQuestionCount">Pregunta 1 de 3</span>
+                    </div>
+
+                    <!-- Bloque de Preguntas Dinámicas -->
+                    <div id="m2QuizBlock" class="space-y-4">
+                        <!-- Pregunta 1 -->
+                        <div id="m2Q1" class="space-y-3">
+                            <p class="font-semibold text-gray-800 text-base">1. ¿Qué componente se debe instalar obligatoriamente en zonas húmedas (baños y cocinas) según la NTC 2050 para salvaguardar vidas?</p>
+                            <div class="grid grid-cols-1 gap-2">
+                                <button onclick="selectM2Answer(1, 0)" class="m2-opt-btn text-left p-3 border rounded-lg hover:bg-gray-50 transition-colors flex items-center justify-between" data-index="0">
+                                    <span>a) Un tomacorriente GFCI (falla a tierra)</span>
+                                    <i data-lucide="square" class="w-4 h-4 opacity-40"></i>
+                                </button>
+                                <button onclick="selectM2Answer(1, 1)" class="m2-opt-btn text-left p-3 border rounded-lg hover:bg-gray-50 transition-colors flex items-center justify-between" data-index="1">
+                                    <span>b) Un interruptor térmico estándar</span>
+                                    <i data-lucide="square" class="w-4 h-4 opacity-40"></i>
+                                </button>
+                                <button onclick="selectM2Answer(1, 2)" class="m2-opt-btn text-left p-3 border rounded-lg hover:bg-gray-50 transition-colors flex items-center justify-between" data-index="2">
+                                    <span>c) Una tubería metálica expuesta</span>
+                                    <i data-lucide="square" class="w-4 h-4 opacity-40"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Pregunta 2 -->
+                        <div id="m2Q2" class="space-y-3 hidden">
+                            <p class="font-semibold text-gray-800 text-base">2. ¿Qué norma rige el diseño y los requisitos obligatorios de seguridad para las instalaciones eléctricas en Colombia?</p>
+                            <div class="grid grid-cols-1 gap-2">
+                                <button onclick="selectM2Answer(2, 0)" class="m2-opt-btn text-left p-3 border rounded-lg hover:bg-gray-50 transition-colors flex items-center justify-between" data-index="0">
+                                    <span>a) Normativa ISO 14001</span>
+                                    <i data-lucide="square" class="w-4 h-4 opacity-40"></i>
+                                </button>
+                                <button onclick="selectM2Answer(2, 1)" class="m2-opt-btn text-left p-3 border rounded-lg hover:bg-gray-50 transition-colors flex items-center justify-between" data-index="1">
+                                    <span>b) Código Eléctrico NTC 2050 y Reglamento RETIE</span>
+                                    <i data-lucide="square" class="w-4 h-4 opacity-40"></i>
+                                </button>
+                                <button onclick="selectM2Answer(2, 2)" class="m2-opt-btn text-left p-3 border rounded-lg hover:bg-gray-50 transition-colors flex items-center justify-between" data-index="2">
+                                    <span>c) Decreto de Seguridad Ocupacional de 1979</span>
+                                    <i data-lucide="square" class="w-4 h-4 opacity-40"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Pregunta 3 -->
+                        <div id="m2Q3" class="space-y-3 hidden">
+                            <p class="font-semibold text-gray-800 text-base">3. En la representación gráfica de ductos, ¿qué tipo de tubería indica una línea punteada en el plano?</p>
+                            <div class="grid grid-cols-1 gap-2">
+                                <button onclick="selectM2Answer(3, 0)" class="m2-opt-btn text-left p-3 border rounded-lg hover:bg-gray-50 transition-colors flex items-center justify-between" data-index="0">
+                                    <span>a) Tubería empotrada por techo/pared</span>
+                                    <i data-lucide="square" class="w-4 h-4 opacity-40"></i>
+                                </button>
+                                <button onclick="selectM2Answer(3, 1)" class="m2-opt-btn text-left p-3 border rounded-lg hover:bg-gray-50 transition-colors flex items-center justify-between" data-index="1">
+                                    <span>b) Tubería empotrada por piso</span>
+                                    <i data-lucide="square" class="w-4 h-4 opacity-40"></i>
+                                </button>
+                                <button onclick="selectM2Answer(3, 2)" class="m2-opt-btn text-left p-3 border rounded-lg hover:bg-gray-50 transition-colors flex items-center justify-between" data-index="2">
+                                    <span>c) Tubería metálica visible</span>
+                                    <i data-lucide="square" class="w-4 h-4 opacity-40"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mensaje de Retroalimentación de Estado Integrado sin desorientar -->
+                    <div id="m2StateFeedback" class="hidden p-4 rounded-xl border flex items-center space-x-3 text-sm" role="alert">
+                        <div id="stateFeedbackSpinner" class="hidden animate-spin rounded-full h-5 w-5 border-2 border-green-500 border-t-transparent"></div>
+                        <i id="stateFeedbackIcon" data-lucide="info" class="w-5 h-5"></i>
+                        <span id="stateFeedbackMessage">Procesando respuesta...</span>
+                    </div>
+
+                    <div class="flex justify-between pt-4">
+                        <button onclick="switchMicro2Step(1)" class="text-gray-500 font-bold hover:text-gray-700">Atrás (Ver Contenido)</button>
+                        <button id="btnNextM2Question" disabled onclick="nextM2Question()" class="px-6 py-3 bg-gray-300 text-white font-bold rounded-lg cursor-not-allowed">
+                            Siguiente Pregunta
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SUB-PASO 3: Resumen y Diagnóstico Sugerido de Lectura -->
+                <div id="m2-step3" class="space-y-6 hidden">
+                    <h3 class="text-2xl font-bold text-gray-800 flex items-center">
+                        <i data-lucide="bar-chart-2" class="mr-2 text-green-600"></i> Diagnóstico de Aprendizaje
+                    </h3>
+
+                    <!-- Mensaje de Logro Dinámico -->
+                    <div id="m2DiagnoseOutcome" class="p-6 rounded-xl border">
+                        <!-- El script renderizará la alerta correspondiente aquí -->
+                    </div>
+
+                    <!-- Listado dinámico de conceptos fallidos y recursos de apoyo -->
+                    <div id="diagnosticCard" class="hidden bg-orange-50 border border-orange-200 rounded-xl p-6">
+                        <h4 class="font-bold text-orange-800 flex items-center mb-3">
+                            <i data-lucide="book-open" class="mr-2"></i> Materiales de Estudio Sugeridos (¡Refuerza antes de avanzar!)
+                        </h4>
+                        <p class="text-orange-950 text-sm mb-4 leading-relaxed">
+                            Para subsanar las falencias identificadas, el SENA te aconseja revisar los siguientes recursos locales disponibles en tu biblioteca técnica virtual:
+                        </p>
+                        <ul id="diagnosticRecommendations" class="space-y-3 text-sm text-orange-900 font-medium">
+                            <!-- Inserción dinámica por JS -->
+                        </ul>
+                    </div>
+
+                    <div class="flex justify-between pt-4">
+                        <button onclick="resetM2Quiz()" class="px-6 py-2 border border-gray-300 rounded-lg text-gray-600 font-semibold hover:bg-gray-100">
+                            Volver a Intentar Test
+                        </button>
+                        <button id="btnPassToMicro3" onclick="navigateTo('micro3')" class="px-8 py-3 bg-green-600 text-white font-bold rounded-lg hover:bg-green-700 flex items-center">
+                            Avanzar a Micro 3 <i data-lucide="chevron-right" class="ml-2 w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MICRO 3: LA APLICACIÓN -->
+        <section id="micro3" class="step-inactive animate-fade-in">
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden p-8">
+                <div class="flex items-center space-x-2 text-blue-600 mb-4">
+                    <i data-lucide="edit-3" class="w-6 h-6"></i>
+                    <span class="font-bold tracking-widest uppercase text-sm">Micro 3: Aplicación Real</span>
+                </div>
+
+                <h2 class="text-2xl font-bold mb-4">Análisis de Estructura Eléctrica</h2>
+                
+                <!-- Inclusión de Imagen de Mapa Conceptual -->
+                <div class="mb-10 text-center">
+                    <p class="text-sm font-semibold text-gray-500 mb-3 uppercase tracking-wider">Referencia Técnica: Estructura de la Instalación</p>
+                    <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                        <img 
+                            src="Imagenes/Mapa conceptual.png" 
+                            alt="Mapa conceptual de circuitos eléctricos residenciales" 
+                            onerror="this.parentElement.innerHTML='<div class=\'p-8 text-gray-400 italic font-medium\'>[Imagen de Mapa conceptual.png - No encontrada en ruta local]</div>'"
+                            class="zoom-img mx-auto rounded shadow-sm max-w-full h-auto"
+                        >
+                    </div>
+                    <p class="mt-2 text-xs text-gray-400 italic">Utiliza este mapa conceptual como guía para resolver el taller a continuación.</p>
+                </div>
+
+                <div class="h-px bg-gray-100 mb-8 w-full"></div>
+
+                <h3 class="text-xl font-bold mb-4">Taller de Identificación Visual</h3>
+                <p class="text-gray-600 mb-6">Basado en el mapa anterior y el video, selecciona el símbolo que representa un tomacorriente en un plano técnico.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <div class="border-2 border-dashed border-gray-300 p-6 rounded-xl flex flex-col items-center justify-center space-y-4">
+                        <svg width="80" height="80" viewBox="0 0 100 100" class="text-green-600" aria-hidden="true">
+                            <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="4" fill="none" />
+                            <line x1="10" y1="40" x2="90" y2="40" stroke="currentColor" stroke-width="4" />
+                            <line x1="10" y1="60" x2="90" y2="60" stroke="currentColor" stroke-width="4" />
+                        </svg>
+                        <p class="text-sm font-semibold text-gray-500 italic">"Símbolo en el Plano"</p>
+                    </div>
+
+                    <div class="flex flex-col space-y-3">
+                        <button onclick="checkAppAnswer(false)" class="p-4 border rounded-lg hover:border-orange-500 hover:bg-orange-50 transition-colors text-left flex items-center justify-between">
+                            <span>A. Interruptor Simple (S1)</span>
+                            <i data-lucide="circle" class="w-4 h-4 opacity-30"></i>
+                        </button>
+                        <button onclick="checkAppAnswer(true)" class="p-4 border rounded-lg hover:border-green-500 hover:bg-green-50 transition-colors text-left flex items-center justify-between">
+                            <span>B. Tomacorriente Doble Monofásico</span>
+                            <i data-lucide="circle" class="w-4 h-4 opacity-30"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="appFeedback" class="hidden p-4 rounded-lg mb-4 text-center font-bold"></div>
+
+                <div class="mt-8 flex justify-between">
+                    <button onclick="navigateTo('micro2')" class="text-gray-500 font-bold hover:text-gray-700">Atrás</button>
+                    <button id="btnGoToMicro4" disabled onclick="navigateTo('micro4')" class="px-8 py-3 bg-gray-300 text-white font-bold rounded-lg cursor-not-allowed">Ir a Evaluación Final</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MICRO 4: EVALUACIÓN -->
+        <section id="micro4" class="step-inactive animate-fade-in">
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden p-8">
+                <div class="flex items-center space-x-2 text-purple-600 mb-4">
+                    <i data-lucide="award" class="w-6 h-6"></i>
+                    <span class="font-bold tracking-widest uppercase text-sm">Micro 4: Evaluación y Logro</span>
+                </div>
+
+                <h2 class="text-2xl font-bold mb-4">Quiz de Competencia Técnica</h2>
+                
+                <div id="quizContainer">
+                    <div id="q1" class="quiz-step">
+                        <p class="text-lg mb-4 italic">"Según el Mapa Conceptual y la norma, ¿cuál es el objetivo de un circuito ramal?"</p>
+                        <div class="space-y-2">
+                            <button onclick="submitQuiz(1, true)" class="w-full p-3 text-left border rounded hover:bg-gray-50">Distribuir energía a cargas específicas</button>
+                            <button onclick="submitQuiz(1, false)" class="w-full p-3 text-left border rounded hover:bg-gray-50">Cortar el suministro total de la vivienda</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="finalResult" class="hidden text-center py-8">
+                    <div id="badgeIcon" class="mx-auto w-24 h-24 bg-yellow-100 rounded-full flex items-center justify-center text-yellow-600 mb-4 animate-bounce">
+                        <i data-lucide="shield-check" class="w-16 h-16"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-2 italic">¡Competencia Alcanzada!</h3>
+                    <p class="text-gray-600 mb-6">Has completado satisfactoriamente el análisis de instalaciones residenciales.</p>
+                    <button onclick="location.reload()" class="px-6 py-2 border-2 border-green-600 text-green-600 font-bold rounded-lg hover:bg-green-50">Reiniciar Guía</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer SENA -->
+    <footer class="bg-gray-900 text-white p-6 mt-12">
+        <div class="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center text-sm">
+            <p>© 2024 Servicio Nacional de Aprendizaje SENA</p>
+            <div class="flex space-x-4 mt-4 md:mt-0">
+                <a href="#" class="hover:text-green-400">Accesibilidad</a>
+                <a href="#" class="hover:text-green-400">Soporte Técnico</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts de Lógica -->
+    <script>
+        // Variables de Estado
+        let score = 0;
+        let currentMicro = 'micro1';
+
+        // Lógica de Estado para Micro 2 (Evaluación Formativa)
+        let m2CurrentQuestion = 1;
+        let m2Score = 0;
+        const m2CorrectAnswers = [0, 1, 1]; // Índices correctos para las preguntas 1, 2 y 3
+        let m2Answers = [null, null, null]; // Respuestas del aprendiz
+        
+        // Mapeo de sugerencias de materiales de estudio
+        const m2MaterialReferences = {
+            1: {
+                topic: "Seguridad y Dispositivos de Protección (GFCI)",
+                doc: "Diseño_Seg_Instal_Elect.pdf (Sección de Justificación y Protección contra choques)",
+                pista: "Revisa los riesgos descritos en la justificación para evitar daños materiales o humanos en áreas de alto contacto con el agua."
+            },
+            2: {
+                topic: "Normatividad Técnica Colombiana",
+                doc: "Material_formacion_AA1.pdf (Sección 7 - Instalaciones básicas y reglamentación, pág. 15)",
+                pista: "Estudia las directrices indicadas en el Código Eléctrico NTC 2050 y el Reglamento Técnico de Instalaciones Eléctricas (RETIE)."
+            },
+            3: {
+                topic: "Simbología de Ductos y Tuberías",
+                doc: "Material_formacion_AA1.pdf (Sección 6 - Simbología Eléctrica, pág. 15)",
+                pista: "Asegúrate de repasar los ejemplos gráficos de tubería y representación técnica provistos en los planos residenciales."
+            }
+        };
+
+        lucide.createIcons();
+
+        // Navegación principal de la SPA
+        function navigateTo(targetId) {
+            document.getElementById(currentMicro).classList.replace('step-active', 'step-inactive');
+            document.getElementById(targetId).classList.replace('step-inactive', 'step-active');
+            currentMicro = targetId;
+            window.scrollTo(0, 0);
+            
+            // Actualización del progreso general
+            const progressMap = { 'micro1': 25, 'micro2': 50, 'micro3': 75, 'micro4': 100 };
+            document.getElementById('globalProgress').style.width = progressMap[targetId] + '%';
+        }
+
+        // Subnavegación de Micro 2 (Segmentada)
+        function switchMicro2Step(stepNum) {
+            // Ocultar todos los subpasos
+            document.getElementById('m2-step1').classList.add('hidden');
+            document.getElementById('m2-step2').classList.add('hidden');
+            document.getElementById('m2-step3').classList.add('hidden');
+            
+            // Mostrar el activo
+            document.getElementById('m2-step' + stepNum).classList.remove('hidden');
+
+            // Actualizar diseño de indicadores (Tabs)
+            for (let i = 1; i <= 3; i++) {
+                const el = document.getElementById('tab-step' + i);
+                if (i === stepNum) {
+                    el.className = "w-8 h-8 rounded-full bg-green-600 text-white flex items-center justify-center text-xs font-bold";
+                } else if (i < stepNum) {
+                    el.className = "w-8 h-8 rounded-full bg-green-200 text-green-700 flex items-center justify-center text-xs font-bold";
+                } else {
+                    el.className = "w-8 h-8 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center text-xs font-bold";
+                }
+            }
+        }
+
+        // Lógica de la Evaluación Formativa de Micro 2
+        function selectM2Answer(questionNum, answerIndex) {
+            // Guardar respuesta
+            m2Answers[questionNum - 1] = answerIndex;
+
+            // Retroalimentación de Estado Dinámica (Mensaje flotante que no reubica el foco)
+            const stateFeedback = document.getElementById('m2StateFeedback');
+            const stateMessage = document.getElementById('stateFeedbackMessage');
+            const stateIcon = document.getElementById('stateFeedbackIcon');
+            const stateSpinner = document.getElementById('stateFeedbackSpinner');
+            const btnNext = document.getElementById('btnNextM2Question');
+
+            // 1. Mostrar estado cargando / procesando
+            stateFeedback.className = "p-4 rounded-xl border flex items-center space-x-3 text-sm bg-blue-50 border-blue-200 text-blue-700";
+            stateMessage.textContent = "Procesando respuesta en tiempo real...";
+            stateIcon.classList.add('hidden');
+            stateSpinner.classList.remove('hidden');
+            stateFeedback.classList.remove('hidden');
+            btnNext.disabled = true;
+
+            // Simular breve validación asíncrona para que el aprendiz asimile el cambio de estado
+            setTimeout(() => {
+                stateSpinner.classList.add('hidden');
+                stateIcon.classList.remove('hidden');
+
+                const isCorrect = answerIndex === m2CorrectAnswers[questionNum - 1];
+
+                if (isCorrect) {
+                    stateFeedback.className = "p-4 rounded-xl border flex items-center space-x-3 text-sm bg-green-50 border-green-200 text-green-700";
+                    stateMessage.textContent = "¡Respuesta registrada con éxito! Avanza para continuar.";
+                    stateIcon.setAttribute('data-lucide', 'check-circle');
+                } else {
+                    stateFeedback.className = "p-4 rounded-xl border flex items-center space-x-3 text-sm bg-orange-50 border-orange-200 text-orange-700";
+                    stateMessage.textContent = "Respuesta registrada. Analizaremos tu progreso en el diagnóstico final.";
+                    stateIcon.setAttribute('data-lucide', 'alert-circle');
+                }
+                
+                // Actualizar íconos visuales
+                lucide.createIcons();
+
+                // Habilitar botón de continuar
+                btnNext.disabled = false;
+                btnNext.className = "px-6 py-3 bg-green-600 text-white font-bold rounded-lg hover:bg-green-700";
+
+                // Resaltar opción seleccionada visualmente
+                const options = document.querySelectorAll(`#m2Q${questionNum} .m2-opt-btn`);
+                options.forEach((btn, idx) => {
+                    if (idx === answerIndex) {
+                        btn.className = "m2-opt-btn text-left p-3 border-2 border-green-500 bg-green-50 rounded-lg transition-colors flex items-center justify-between";
+                        btn.querySelector('i').setAttribute('data-lucide', 'check-square');
+                    } else {
+                        btn.className = "m2-opt-btn text-left p-3 border rounded-lg hover:bg-gray-50 transition-colors flex items-center justify-between opacity-50";
+                        btn.querySelector('i').setAttribute('data-lucide', 'square');
+                    }
+                });
+                lucide.createIcons();
+
+            }, 600);
+        }
+
+        function nextM2Question() {
+            // Ocultar retroalimentación
+            document.getElementById('m2StateFeedback').classList.add('hidden');
+            
+            if (m2CurrentQuestion < 3) {
+                // Ocultar pregunta actual, mostrar siguiente
+                document.getElementById('m2Q' + m2CurrentQuestion).classList.add('hidden');
+                m2CurrentQuestion++;
+                document.getElementById('m2Q' + m2CurrentQuestion).classList.remove('hidden');
+
+                // Actualizar textos de estado
+                document.getElementById('quizStatusText').textContent = "Evaluación en progreso";
+                document.getElementById('quizQuestionCount').textContent = `Pregunta ${m2CurrentQuestion} de 3`;
+
+                // Deshabilitar botón de continuar hasta la siguiente respuesta
+                const btnNext = document.getElementById('btnNextM2Question');
+                btnNext.disabled = true;
+                btnNext.className = "px-6 py-3 bg-gray-300 text-white font-bold rounded-lg cursor-not-allowed";
+            } else {
+                // Ir a la pantalla de resumen / diagnóstico
+                processM2Results();
+            }
+        }
+
+        function processM2Results() {
+            let correctCount = 0;
+            const failedQuestions = [];
+
+            m2Answers.forEach((ans, index) => {
+                if (ans === m2CorrectAnswers[index]) {
+                    correctCount++;
+                } else {
+                    failedQuestions.push(index + 1);
+                }
+            });
+
+            const totalScoreGranted = correctCount * 20; // 20 puntos por acierto
+            updateScore(totalScoreGranted);
+
+            const outcomeContainer = document.getElementById('m2DiagnoseOutcome');
+            const diagnosticCard = document.getElementById('diagnosticCard');
+            const recommendationsList = document.getElementById('diagnosticRecommendations');
+            
+            recommendationsList.innerHTML = ''; // Limpiar anteriores
+
+            if (correctCount === 3) {
+                // Acierto total
+                outcomeContainer.className = "p-6 rounded-xl border bg-green-50 border-green-200 text-green-950";
+                outcomeContainer.innerHTML = `
+                    <div class="flex items-start space-x-3">
+                        <i data-lucide="check-circle" class="w-8 h-8 text-green-600 mt-1 flex-shrink-0"></i>
+                        <div>
+                            <h4 class="font-bold text-lg mb-1">¡Sobresaliente! 100% de Aciertos</h4>
+                            <p class="text-sm">Has dominado cada concepto del Micro 2. Posees bases sólidas de seguridad y simbología técnica según la NTC 2050.</p>
+                        </div>
+                    </div>
+                `;
+                diagnosticCard.classList.add('hidden');
+            } else {
+                // Tuvo errores
+                outcomeContainer.className = "p-6 rounded-xl border bg-yellow-50 border-yellow-200 text-yellow-950";
+                outcomeContainer.innerHTML = `
+                    <div class="flex items-start space-x-3">
+                        <i data-lucide="help-circle" class="w-8 h-8 text-yellow-600 mt-1 flex-shrink-0"></i>
+                        <div>
+                            <h4 class="font-bold text-lg mb-1">Evaluación Completada (${correctCount}/3 correctas)</h4>
+                            <p class="text-sm">Identificamos algunas oportunidades de mejora para consolidar tu conocimiento técnico antes del laboratorio práctico.</p>
+                        </div>
+                    </div>
+                `;
+                
+                // Mostrar y cargar las recomendaciones específicas
+                diagnosticCard.classList.remove('hidden');
+                failedQuestions.forEach(qNum => {
+                    const ref = m2MaterialReferences[qNum];
+                    const li = document.createElement('li');
+                    li.className = "flex items-start space-x-2 bg-white p-3 rounded-lg border border-orange-100 shadow-sm";
+                    li.innerHTML = `
+                        <i data-lucide="bookmark" class="w-4 h-4 text-orange-500 mt-1 flex-shrink-0"></i>
+                        <div>
+                            <span class="block font-bold text-orange-950">Tema: ${ref.topic}</span>
+                            <span class="block text-xs text-gray-500">Documento base: <strong class="text-orange-600">${ref.doc}</strong></span>
+                            <p class="text-xs text-gray-700 italic mt-1 font-normal">${ref.pista}</p>
+                        </div>
+                    `;
+                    recommendationsList.appendChild(li);
+                });
+            }
+
+            lucide.createIcons();
+            switchMicro2Step(3);
+        }
+
+        function resetM2Quiz() {
+            // Reiniciar estado
+            m2CurrentQuestion = 1;
+            m2Answers = [null, null, null];
+            
+            // Ocultar y restablecer contenedores de preguntas
+            document.getElementById('m2Q1').classList.remove('hidden');
+            document.getElementById('m2Q2').classList.add('hidden');
+            document.getElementById('m2Q3').classList.add('hidden');
+
+            // Resetear estilos de botones
+            const optButtons = document.querySelectorAll('.m2-opt-btn');
+            optButtons.forEach(btn => {
+                btn.className = "m2-opt-btn text-left p-3 border rounded-lg hover:bg-gray-50 transition-colors flex items-center justify-between";
+                btn.querySelector('i').setAttribute('data-lucide', 'square');
+            });
+
+            // Reconfigurar barra de estado de quiz
+            document.getElementById('quizStatusText').textContent = "Evaluación reiniciada";
+            document.getElementById('quizQuestionCount').textContent = "Pregunta 1 de 3";
+            document.getElementById('m2StateFeedback').classList.add('hidden');
+
+            const btnNext = document.getElementById('btnNextM2Question');
+            btnNext.disabled = true;
+            btnNext.className = "px-6 py-3 bg-gray-300 text-white font-bold rounded-lg cursor-not-allowed";
+
+            lucide.createIcons();
+            switchMicro2Step(2);
+        }
+
+        // Validación de Actividad Práctica (Micro 3)
+        function checkAppAnswer(isCorrect) {
+            const feedback = document.getElementById('appFeedback');
+            const btnNext = document.getElementById('btnGoToMicro4');
+            feedback.classList.remove('hidden', 'bg-red-100', 'text-red-700', 'bg-green-100', 'text-green-700');
+            if (isCorrect) {
+                feedback.textContent = "¡Excelente análisis! El mapa conceptual confirmaba esta distribución.";
+                feedback.classList.add('bg-green-100', 'text-green-700');
+                updateScore(50);
+                btnNext.disabled = false;
+                btnNext.classList.replace('bg-gray-300', 'bg-green-600');
+                btnNext.classList.remove('cursor-not-allowed');
+            } else {
+                feedback.textContent = "Casi. Observa bien el Mapa Conceptual arriba para comparar el símbolo.";
+                feedback.classList.add('bg-red-100', 'text-red-700');
+            }
+        }
+
+        // Sistema de Evaluación Final (Micro 4)
+        function submitQuiz(questionNum, isCorrect) {
+            if (isCorrect) {
+                updateScore(50);
+                document.getElementById('quizContainer').classList.add('hidden');
+                document.getElementById('finalResult').classList.remove('hidden');
+            } else {
+                alert("Incorrecto. ¡Revisa la estructura de los circuitos ramales!");
+            }
+        }
+
+        function updateScore(points) {
+            score += points;
+            document.getElementById('score').textContent = score;
+        }
+    </script>
+</body>
+</html>
